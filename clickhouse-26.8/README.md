@@ -3,7 +3,7 @@
 A pinned ClickHouse OCI image built with `dockerTools.buildLayeredImage`, for
 Docker, Podman, and NixOS `oci-containers`.
 
-- ClickHouse 26.8 LTS (currently `26.8.30.8-lts`) from `nixos-unstable` nixpkgs (`clickhouse-lts`), pinned by `flake.lock`
+- ClickHouse 26.8 LTS (currently `26.8.53.10-lts`) from `nixos-unstable` nixpkgs (`clickhouse-lts`), pinned by `flake.lock`
 - HTTP interface: `8123`; native protocol: `9000`
 - Persistent data: `/var/lib/clickhouse`
 - Logs go to the container console

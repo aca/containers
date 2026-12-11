@@ -1,22 +1,18 @@
 {
-  description = "Pinned postgres 18 as an OCI image (pgvector, pg_rational, pg_clickhouse, pgactive, pgque)";
+  description = "Pinned postgres 18 as an OCI image (pgvector, pg_rational, pg_clickhouse, pgactive)";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/release-26.05";
   inputs.pgactiveSrc = {
     url = "github:aws/pgactive";
     flake = false;
   };
-  inputs.pgqueSrc = {
-    url = "github:NikolayS/pgque";
-    flake = false;
-  };
 
   inputs.pgClickhouseSrc = {
-    url = "git+https://github.com/ClickHouse/pg_clickhouse?ref=refs/tags/v0.11.0&submodules=1";
+    url = "git+https://github.com/ClickHouse/pg_clickhouse?ref=refs/tags/v0.11.1&submodules=1";
     flake = false;
   };
 
-  outputs = { nixpkgs, pgactiveSrc, pgqueSrc, pgClickhouseSrc, ... }:
+  outputs = { nixpkgs, pgactiveSrc, pgClickhouseSrc, ... }:
     let
       systems = [ "x86_64-linux" "aarch64-linux" ];
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f (import nixpkgs { inherit system; }));
@@ -108,13 +104,6 @@
               pgactive
             ]);
 
-          # pgque is pure SQL (no compiled extension) — ship its install scripts
-          # so it can be applied per-database with `psql -f /share/pgque/pgque.sql`.
-          pgque = pkgs.runCommand "pgque" { } ''
-            mkdir -p $out/share/pgque
-            cp ${pgqueSrc}/sql/*.sql $out/share/pgque/
-          '';
-
           # Minimal glibc locale archive (just en_US.UTF-8) — the scratch image
           # has no system locales, so initdb would otherwise fall back to "C".
           locales = pkgs.glibcLocales.override {
@@ -166,7 +155,7 @@
           container = pkgs.dockerTools.buildLayeredImage {
             name = "postgres-18";
             tag = "latest";
-            contents = [ postgresql pgque pkgs.bashInteractive pkgs.coreutils ];
+            contents = [ postgresql pkgs.bashInteractive pkgs.coreutils ];
             enableFakechroot = true;
             fakeRootCommands = ''
               ${pkgs.dockerTools.shadowSetup}

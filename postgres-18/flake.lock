@@ -2,11 +2,11 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1780400585,
-        "narHash": "sha256-QGbXhs6gSMg8w+kNco0UY5RVX0V1GWy+B/HGGPfU3dY=",
+        "lastModified": 1797021115,
+        "narHash": "sha256-B6KlOB13I5hXv4sfAaOnTsbfArlDW1Lpwj4W3b1VxiY=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "7fdb15681cb5daa386e25abe7ce611d2744ecc83",
+        "rev": "7e1c7e7af07d7fbf59ad6068ae4c96f4eb85a2c4",
         "type": "github"
       },
       "original": {
@@ -19,17 +19,17 @@
     "pgClickhouseSrc": {
       "flake": false,
       "locked": {
-        "lastModified": 1790710547,
-        "narHash": "sha256-dp49qqcwGKsgqg2Ro1tPdcKDyQqFR6j86o22HxIR8RM=",
-        "ref": "refs/tags/v0.11.0",
-        "rev": "c4fc5dc3539c546017c5fcb7dce9635cf87873a2",
-        "revCount": 297,
+        "lastModified": 1793995133,
+        "narHash": "sha256-cI1K836niGl32Kaciv1SNeyThCWkxlvEFyQS4z0qM0g=",
+        "ref": "refs/tags/v0.11.1",
+        "rev": "36c797a8a07af7656dbaef2c57677072f63ed23c",
+        "revCount": 345,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/ClickHouse/pg_clickhouse"
       },
       "original": {
-        "ref": "refs/tags/v0.11.0",
+        "ref": "refs/tags/v0.11.1",
         "submodules": true,
         "type": "git",
         "url": "https://github.com/ClickHouse/pg_clickhouse"
@@ -38,32 +38,16 @@
     "pgactiveSrc": {
       "flake": false,
       "locked": {
-        "lastModified": 1780065418,
-        "narHash": "sha256-utxv9WSX/uhME7TDRa8UrKyz9ttGpAimlNUtcnk7mmo=",
+        "lastModified": 1796921332,
+        "narHash": "sha256-L+2GeJ/ht20VozZjxvIE1AErfU5AmGgb3uDvVwzHuX4=",
         "owner": "aws",
         "repo": "pgactive",
-        "rev": "cd7f726b6efd1500bd0211813a4325e895bcdcf2",
+        "rev": "424e4cd266df3864182c3c3552728f0487da8b38",
         "type": "github"
       },
       "original": {
         "owner": "aws",
         "repo": "pgactive",
-        "type": "github"
-      }
-    },
-    "pgqueSrc": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1785034267,
-        "narHash": "sha256-7h6L3kfTaDflyL9iDD8P3+KmO6W8j/slTuwMx9oQPIQ=",
-        "owner": "NikolayS",
-        "repo": "pgque",
-        "rev": "95d5c3c12bccab8f917167659cfe0ba4d64e38ca",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NikolayS",
-        "repo": "pgque",
         "type": "github"
       }
     },
@@ -71,8 +55,7 @@
       "inputs": {
         "nixpkgs": "nixpkgs",
         "pgClickhouseSrc": "pgClickhouseSrc",
-        "pgactiveSrc": "pgactiveSrc",
-        "pgqueSrc": "pgqueSrc"
+        "pgactiveSrc": "pgactiveSrc"
       }
     }
   },

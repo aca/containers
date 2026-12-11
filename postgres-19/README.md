@@ -5,7 +5,6 @@ NixOS (`oci-containers`) and non-NixOS (docker/podman).
 
 - PostgreSQL 19 (pinned to `nixpkgs-unstable` via `flake.lock`; `postgresql_19` is not in a stable nixpkgs release yet)
 - Extensions: `pgvector`, `pg_rational`, `pg_clickhouse`, `pgactive`
-- Bundled SQL: [`pgque`](https://github.com/NikolayS/pgque) install scripts at `/share/pgque/` (pure SQL, installed per-database — see below; pinned by `flake.lock`, bump with `nix flake update pgqueSrc`)
 - Preloaded extensions: `pgactive`
 - Connection settings: `listen_addresses = '*'`, `host all all 0.0.0.0/0 trust`
 - Logical replication settings for pgactive: `wal_level = logical`, `track_commit_timestamp = on`,
@@ -27,7 +26,7 @@ NixOS (`oci-containers`) and non-NixOS (docker/podman).
 ## Image
 
 - Lightweight image based on `dockerTools.buildLayeredImage` (no systemd required)
-- `pg_clickhouse` is built from [ClickHouse/pg_clickhouse](https://github.com/ClickHouse/pg_clickhouse) v0.11.0, including its submodules, pinned by `flake.lock`; it does not require preloading
+- `pg_clickhouse` is built from [ClickHouse/pg_clickhouse](https://github.com/ClickHouse/pg_clickhouse) v0.11.1, including its submodules, pinned by `flake.lock`; it does not require preloading
 - `pgactive` is built from `github:aws/pgactive`, pinned by `flake.lock`
 - On first start the entrypoint runs `initdb`, applies `postgresql.conf`/`pg_hba.conf`,
   then drops privileges to the `postgres` user before exec'ing the server
@@ -143,9 +142,6 @@ docker run -d --name pg -p 5432:5432 postgres-19:latest
 # Verify extensions
 docker exec pg psql -U postgres -c \
   "create extension vector; create extension pg_rational; create extension pg_clickhouse; create extension pgactive;"
-
-# Install pgque (pure SQL, per-database; creates the `pgque` schema)
-docker exec pg psql -U postgres -f /share/pgque/pgque.sql
 ```
 
 For an end-to-end `pgactive` replication check, see [`pgactive-smoke-test.md`](./pgactive-smoke-test.md).
