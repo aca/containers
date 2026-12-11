@@ -1,7 +1,7 @@
 Containers
 ==========
 
-OCI images, primarily based on Nix.
+OCI images
 
 postgres-18
   PostgreSQL 18 with pgactive, pg_rational, pg_clickhouse, and pgvector.
