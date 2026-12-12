@@ -120,6 +120,9 @@
             max_wal_senders = 20
             max_replication_slots = 20
             max_logical_replication_workers = 20
+            # PG 18.7+ only allows listed libraries as logical decoding output plugins;
+            # pgactive creates slots with its own plugin.
+            output_plugin_libraries = 'pgoutput, test_decoding, pgactive'
             # Enable pgactive DDL replication. Must be identical on every node in
             # the group, otherwise a node can't join / pgactive workers won't start.
             pgactive.skip_ddl_replication = false

@@ -10,7 +10,7 @@ NixOS (`oci-containers`) and non-NixOS (docker/podman).
 - Logical replication settings for pgactive: `wal_level = logical`, `track_commit_timestamp = on`,
   `max_worker_processes = 20`, `max_wal_senders = 20`, `max_replication_slots = 20`,
   `max_logical_replication_workers = 20`
-- `output_plugin_libraries = 'pgoutput, test_decoding, pgactive'` — new in PostgreSQL 19; without it
+- `output_plugin_libraries = 'pgoutput, test_decoding, pgactive'` — added in PostgreSQL 19 and 18.7; without it
   pgactive cannot create replication slots (`library "pgactive" may not be used as an output plugin`)
 
 > ⚠️ Authentication defaults to `trust` (no password). For trusted private networks only. Do not expose to the internet.
@@ -21,6 +21,7 @@ NixOS (`oci-containers`) and non-NixOS (docker/podman).
 |---|---|
 | `flake.nix` | OCI image definition (`packages.<system>.container`) — postgres package + entrypoint. |
 | `pgactive-smoke-test.md` | Two-container active-active replication smoke test for `pgactive`. |
+| `pgactive-upgrade-from-18.md` | Upgrading a `pgactive` group from `postgres-18`, with a mixed 18/19 replication test. |
 | `.github/workflows/postgres-19.yml` | Build per-arch images and push to GHCR. |
 
 ## Image
@@ -145,6 +146,9 @@ docker exec pg psql -U postgres -c \
 ```
 
 For an end-to-end `pgactive` replication check, see [`pgactive-smoke-test.md`](./pgactive-smoke-test.md).
+
+An existing `postgres-18` data directory cannot be reused. To upgrade a `pgactive` group, see
+[`pgactive-upgrade-from-18.md`](./pgactive-upgrade-from-18.md).
 
 To query the companion ClickHouse image through `pg_clickhouse`, see the
 [ClickHouse connection example](../clickhouse-26.8/README.md#query-from-postgresql).

@@ -10,6 +10,8 @@ NixOS (`oci-containers`) and non-NixOS (docker/podman).
 - Logical replication settings for pgactive: `wal_level = logical`, `track_commit_timestamp = on`,
   `max_worker_processes = 20`, `max_wal_senders = 20`, `max_replication_slots = 20`,
   `max_logical_replication_workers = 20`
+- `output_plugin_libraries = 'pgoutput, test_decoding, pgactive'` — added in PostgreSQL 18.7; without it
+  pgactive cannot create replication slots (`library "pgactive" may not be used as an output plugin`)
 
 > ⚠️ Authentication defaults to `trust` (no password). For trusted private networks only. Do not expose to the internet.
 
